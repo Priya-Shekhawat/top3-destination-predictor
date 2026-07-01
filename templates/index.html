@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Tourism Recommendation System{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-overlay text-center">
+
+        <h1 class="display-3 fw-bold">
+            🌍 Find the Best Places to Visit
+        </h1>
+
+        <p class="lead fs-3 mb-4">
+            Find Your Perfect Destination Using AI & Machine Learning
+        </p>
+
+        <a href="#recommendationForm"
+           class="btn btn-warning btn-lg rounded-pill px-5 shadow">
+            <i class="bi bi-compass-fill"></i>
+            Start Exploring
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FORM -->
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card recommendation-card shadow-lg border-0">
+
+<div class="card-header gradient-header text-center">
+
+<h2>
+
+<i class="bi bi-geo-alt-fill"></i>
+
+Enter Your Travel Preferences
+
+</h2>
+
+</div>
+
+<div class="card-body p-4">
+
+<form id="recommendationForm"
+action="{{ url_for('predict') }}"
+method="POST">
+
+<div class="row">
+
+<div class="col-12 mb-3">
+
+<label class="form-label">
+<i class="bi bi-wallet2"></i>
+Budget (₹)💸💰
+</label>
+
+<input type="number"
+class="form-control"
+name="User_Budget"
+placeholder="30000"
+required>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label class="form-label">
+
+<i class="bi bi-calendar-event"></i>
+
+Duration🕑
+
+</label>
+
+<input type="number"
+class="form-control"
+name="Duration"
+placeholder="5 Days"
+required>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Season⛅</label>
+
+<select class="form-select" name="Season">
+
+<option value="">Select</option>
+
+<option value="1">❄ Winter</option>
+
+<option value="2">☀ Summer</option>
+
+<option value="3">🌧 Monsoon</option>
+
+</select>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Climate☁</label>
+
+<select class="form-select" name="Climate">
+
+<option value="">Select</option>
+
+<option value="1">Cold</option>
+
+<option value="2">Moderate</option>
+
+<option value="3">Tropical</option>
+
+</select>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Interest❤</label>
+
+<select class="form-select" name="Interest">
+
+<option value="">Select</option>
+
+<option value="1">🏔 Adventure</option>
+
+<option value="2">🏰 Heritage</option>
+
+<option value="3">🌿 Nature</option>
+
+<option value="4">🏖 Beach</option>
+
+<option value="5">💖 Honeymoon</option>
+
+<option value="6">🛕 Pilgrimage</option>
+
+<option value="7">🦁 Wildlife</option>
+
+</select>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Travel Type🧍‍♀️</label>
+
+<select class="form-select" name="Travel_Type">
+
+<option value="">Select</option>
+
+<option value="1">💑 Couple</option>
+
+<option value="2">🧍 Solo</option>
+
+<option value="3">👬 Friends</option>
+
+<option value="4">👨‍👩‍👧 Family</option>
+
+</select>
+
+</div>
+
+<div class="col-12 mb-3">
+
+<label>Transport</label>
+
+<select class="form-select" name="Transport_Type">
+
+<option value="">Select</option>
+
+<option value="1">🚆 Train</option>
+
+<option value="2">🚗 Car</option>
+
+<option value="3">✈ Flight</option>
+
+<option value="4">🚌 Bus</option>
+
+</select>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-warning btn-lg rounded-pill">
+
+<i class="bi bi-search"></i>
+
+Find My Destination❔
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="container mt-5">
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<div class="stats-card">
+
+<h1>🌍</h1>
+
+<h2>20+</h2>
+
+<p>Destinations</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card">
+
+<h1>🤖</h1>
+
+<h2>AI</h2>
+
+<p>Machine Learning</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card">
+
+<h1>🏖</h1>
+
+<h2>7</h2>
+
+<p>Travel Interests</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card">
+
+<h1>😊</h1>
+
+<h2>100%</h2>
+
+<p>User Friendly</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- DESTINATIONS -->
+
+<div class="container mt-5">
+
+<h2 class="text-center text-primary mb-4">
+
+Popular Destinations
+
+</h2>
+
+<div class="row">
+
+{% set places = [
+
+('goa.jpg','Goa','🏖 Beach Paradise'),
+
+('manali.jpg','Manali','🏔 Snow Mountains'),
+
+('jaipur.jpg','Jaipur','🏰 Heritage City'),
+
+('kerala.jpg','Kerala',"🌴 God's Own Country")
+
+] %}
+
+{% for image,name,text in places %}
+
+<div class="col-md-3 mb-4">
+
+<div class="card destination-card shadow">
+
+<img src="{{ url_for('static', filename='images/' + image) }}"
+class="card-img-top">
+
+<div class="card-body text-center">
+
+<h5>{{ name }}</h5>
+
+<p>{{ text }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}
+About
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="text-primary fw-bold">
+            About Our Project
+        </h1>
+        <p class="lead text-muted">
+            Tourism Destination Recommendation System Using Machine Learning
+        </p>
+    </div>
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body p-5">
+
+            <h3 class="text-primary">Project Overview</h3>
+
+            <p class="fs-5">
+                The Tourism Destination Recommendation System is a machine learning
+                based web application that recommends the best tourist destinations
+                according to the user's travel preferences.
+            </p>
+
+            <p class="fs-5">
+                Users provide information such as season, climate, interest,
+                travel type, and transport type. Based on these preferences,
+                the system predicts the <strong>Top 3 most suitable tourist
+                destinations</strong>.
+            </p>
+
+            <hr>
+
+            <h3 class="text-primary">Objectives</h3>
+
+            <ul class="fs-5">
+                <li>Recommend personalized tourist destinations.</li>
+                <li>Reduce users' effort in selecting travel locations.</li>
+                <li>Provide accurate recommendations using Machine Learning.</li>
+                <li>Display the Top 3 destinations with confidence scores.</li>
+            </ul>
+
+            <hr>
+
+            <h3 class="text-primary">Technologies Used</h3>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <ul class="list-group">
+
+                        <li class="list-group-item">🐍 Python</li>
+                        <li class="list-group-item">🌐 Flask</li>
+                        <li class="list-group-item">📊 Pandas</li>
+                        <li class="list-group-item">🔢 NumPy</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <ul class="list-group">
+
+                        <li class="list-group-item">🤖 Random Forest Classifier</li>
+                        <li class="list-group-item">💾 Joblib</li>
+                        <li class="list-group-item">🎨 HTML, CSS & Bootstrap</li>
+                        <li class="list-group-item">⚡ JavaScript</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h3 class="text-primary">
+                Features
+            </h3>
+
+            <ul class="fs-5">
+                <li>Predicts the Top 3 tourist destinations.</li>
+                <li>User-friendly web interface.</li>
+                <li>Fast and accurate recommendations.</li>
+                <li>Responsive design for desktop and mobile devices.</li>
+                <li>Machine Learning powered recommendations.</li>
+            </ul>
+
+            <hr>
+
+            <h3 class="text-primary">
+                Dataset
+            </h3>
+
+            <p class="fs-5">
+                The dataset contains information about different tourist
+                destinations including season, climate, interest,
+                travel type, and transport type.
+                The Random Forest Classifier is trained on this dataset
+                to generate personalized recommendations.
+            </p>
+
+            <hr>
+
+            <h3 class="text-primary">
+                Developed By
+            </h3>
+
+            <p class="fs-5">
+                <strong>Priya Shekhawat</strong><br>
+                Bachelor of Technology (B.Tech)<br>
+                
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

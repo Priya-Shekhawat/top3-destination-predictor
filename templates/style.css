@@ -1,0 +1,235 @@
+/* ===========================
+   General
+=========================== */
+
+body{
+    background:#f5f7fa;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#333;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar{
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-link{
+    font-size:17px;
+    margin-left:15px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#ffd43b !important;
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+
+.hero{
+    background:linear-gradient(rgba(0,0,0,.45),
+               rgba(0,0,0,.45)),
+               url("../images/travel.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    height:450px;
+
+    border-radius:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    color:white;
+
+    margin-bottom:40px;
+}
+
+.hero h1{
+    font-size:50px;
+    font-weight:bold;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+}
+
+/* ===========================
+   Form
+=========================== */
+
+.form-control,
+.form-select{
+
+    border-radius:10px;
+    padding:10px;
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 5px rgba(13,110,253,.3);
+}
+
+label{
+    font-weight:bold;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn-primary{
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.btn-primary:hover{
+
+    transform:scale(1.03);
+}
+
+/* ===========================
+   Headings
+=========================== */
+
+h1,
+h2,
+h3,
+h4,
+h5{
+
+    font-weight:bold;
+}
+
+/* ===========================
+   Result Cards
+=========================== */
+
+.result-card{
+
+    margin-bottom:30px;
+}
+
+.result-card h3{
+
+    color:#0d6efd;
+}
+
+.result-card p{
+
+    text-align:justify;
+}
+
+/* ===========================
+   Contact Page
+=========================== */
+
+textarea{
+
+    resize:none;
+}
+
+/* ===========================
+   About Page
+=========================== */
+
+.list-group-item{
+
+    border:none;
+
+    background:#f8f9fa;
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+footer{
+
+    margin-top:60px;
+
+    background:#212529;
+
+    color:white;
+
+    padding:20px 0;
+
+    text-align:center;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+.hero{
+
+height:300px;
+
+}
+
+.hero h1{
+
+font-size:35px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+.navbar-brand{
+
+font-size:22px;
+
+}
+
+.card img{
+
+height:200px;
+
+}
+
+}

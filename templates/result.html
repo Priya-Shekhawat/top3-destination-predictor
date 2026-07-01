@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Recommendation Result
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="text-primary fw-bold">
+            Top 3 Recommended Destinations
+        </h1>
+
+        <p class="text-muted">
+            Based on your travel preferences
+        </p>
+    </div>
+
+    <div class="row">
+
+        {% for place in recommendations %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <img src="{{ url_for('static', filename='images/' + place.image) }}"
+                     class="card-img-top"
+                     height="250">
+
+                <div class="card-body">
+
+                    <h3 class="card-title text-primary">
+                        {{ loop.index }}. {{ place.destination }}
+                    </h3>
+
+                    <h5 class="text-success">
+                        Confidence: {{ place.confidence }}%
+                    </h5>
+
+                    <hr>
+
+                    <p class="card-text">
+                        {{ place.description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+            Recommend Again
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
